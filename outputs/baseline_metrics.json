@@ -1,0 +1,63 @@
+{
+  "model": "tfidf_logistic_regression",
+  "validation": {
+    "macro_f1": 0.9116198077859545,
+    "accuracy": 0.912962962962963
+  },
+  "test": {
+    "macro_f1": 0.9136375163547124,
+    "accuracy": 0.9166666666666666
+  },
+  "n_train": 2520,
+  "n_val": 540,
+  "n_test": 540,
+  "labels": [
+    "Business",
+    "Health",
+    "Sports",
+    "Technology",
+    "World"
+  ],
+  "n_test_errors": 45,
+  "error_type_counts": {
+    "confident_mistake": 41,
+    "low_confidence": 4
+  },
+  "confusion_matrix": [
+    [
+      136,
+      0,
+      4,
+      2,
+      1
+    ],
+    [
+      1,
+      58,
+      2,
+      3,
+      2
+    ],
+    [
+      10,
+      0,
+      129,
+      0,
+      1
+    ],
+    [
+      4,
+      3,
+      1,
+      90,
+      0
+    ],
+    [
+      3,
+      5,
+      3,
+      0,
+      82
+    ]
+  ]
+}

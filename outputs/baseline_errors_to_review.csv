@@ -1,0 +1,46 @@
+text,true_label,predicted_label,confidence,error_type
+Retail sales in Alexandria jump 9% in October,Sports,Business,0.9873,confident_mistake
+Shares of Kestrel Group fall 4% after weak sales,World,Business,0.9817,confident_mistake
+a young midfielder scores late winner as Lima United beat Dallas Wolves,World,Sports,0.978,confident_mistake
+Harbor Airlines reports 4% rise in quarterly profit,World,Business,0.976,confident_mistake
+Lagos Lions beat Perth Bulls in the league final,Health,Sports,0.9732,confident_mistake
+Engineers in Oslo build a home robot that runs on wind power,Health,Technology,0.9667,confident_mistake
+Marathon in Sydney sees record entries as four thousand runners start,Health,Sports,0.9637,confident_mistake
+Thousands march in Lima over housing policy,Health,World,0.9623,confident_mistake
+Retail sales in Sydney jump 1.5% in February,Health,Business,0.9609,confident_mistake
+UN sends flu vaccines to Kenya as cases rise,World,Health,0.9505,confident_mistake
+Lagos Lions reach tournament semi-final after penalty shoot-out,Technology,Sports,0.9456,confident_mistake
+a veteran striker out for three weeks with knee injury at Sydney Sharks,Business,Sports,0.9317,confident_mistake
+Zephyr Motors to cut four hundred jobs in Alexandria,Sports,Business,0.9215,confident_mistake
+Pyramid Retail buys naming rights to Sydney Sharks stadium in Seoul,Sports,Business,0.9204,confident_mistake
+UN sends flu vaccines to Peru as cases rise,World,Health,0.9194,confident_mistake
+Tokyo Comets sign striker from Rome Giants on three-year deal,World,Sports,0.9134,confident_mistake
+Brightwave app uses language model to spot flu early,Technology,Health,0.8999,confident_mistake
+Delta Pharma invests $300 million in image generator research in Madrid,Technology,Business,0.8954,confident_mistake
+New translation tool from Brightwave understands Spanish,Business,Technology,0.8353,confident_mistake
+Sydney Sharks sign record sponsorship deal with Altura Bank,Sports,Business,0.8348,confident_mistake
+Accra Eagles appoint new coach ahead of October season,World,Sports,0.8345,confident_mistake
+Delta Pharma opens new factory in Madrid,Sports,Business,0.8201,confident_mistake
+The president of Madrid meets leaders to discuss climate talks,Sports,World,0.8141,confident_mistake
+diabetes outbreak in Germany prompts ten new clinics,Technology,Health,0.8034,confident_mistake
+Orbis Labs shares rise after language model launch,Technology,Business,0.788,confident_mistake
+Sydney Sharks sign record sponsorship deal with Delta Pharma,Sports,Business,0.785,confident_mistake
+Kestrel Group app uses translation tool to spot flu early,Technology,Health,0.7813,confident_mistake
+Delta Pharma invests $1.2 billion in voice assistant research in Sydney,Technology,Business,0.7769,confident_mistake
+Zephyr Motors app uses fraud detector to spot asthma early,Health,Technology,0.7765,confident_mistake
+UN sends asthma vaccines to Canada as cases rise,World,Health,0.7724,confident_mistake
+Brightwave opens new factory in Cairo,Sports,Business,0.7539,confident_mistake
+Brightwave buys naming rights to Tokyo Comets stadium in Alexandria,Business,Sports,0.742,confident_mistake
+Quanta Systems app uses translation tool to spot diabetes early,Health,Technology,0.7231,confident_mistake
+Delta Pharma buys naming rights to Lagos Lions stadium in London,Business,Sports,0.7115,confident_mistake
+UN sends malaria vaccines to Germany as cases rise,World,Health,0.6702,confident_mistake
+Altura Bank invests $80 million in translation tool research in Lima,Business,Technology,0.607,confident_mistake
+Jordan and Spain sign energy trade deal worth $1.2 billion,World,Business,0.6035,confident_mistake
+Seoul Tigers sign record sponsorship deal with Altura Bank,Business,Sports,0.5937,confident_mistake
+Zephyr Motors buys naming rights to Madrid Rovers stadium in Lima,Sports,Business,0.5076,confident_mistake
+Kestrel Group shares rise after translation tool launch,Technology,Business,0.5062,confident_mistake
+UN sends heart disease vaccines to Canada as cases rise,World,Health,0.5043,confident_mistake
+Altura Bank buys naming rights to Tokyo Comets stadium in Alexandria,Sports,Business,0.4935,low_confidence
+Egypt and Chile sign border trade deal worth $1.2 billion,Business,World,0.4868,low_confidence
+UN sends diabetes vaccines to Jordan as cases rise,Health,World,0.4855,low_confidence
+Pyramid Retail buys naming rights to Seoul Tigers stadium in Berlin,Sports,Business,0.4842,low_confidence

@@ -1,0 +1,8 @@
+scikit-learn==1.7.2
+pandas==2.3.3
+numpy==2.2.6
+# the fine-tune half, which needs a machine with more than 1 GB of RAM
+torch==2.9.0
+transformers==4.57.1
+datasets==4.3.0
+accelerate==1.11.0

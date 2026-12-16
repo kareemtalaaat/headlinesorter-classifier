@@ -1,0 +1,13 @@
+{
+  "model": "distilbert-base-uncased",
+  "train_rows_used": 2400,
+  "epochs": 3,
+  "batch_size": 16,
+  "max_length": 64,
+  "learning_rate": 2e-05,
+  "weights_mb": 264,
+  "gradients_mb": 264,
+  "adam_state_mb": 528,
+  "minimum_optimiser_memory_mb": 1056,
+  "note": "activations and the tokenised batches come on top of this figure"
+}

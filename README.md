@@ -178,11 +178,12 @@ epoch, the best checkpoint by validation macro F1, one test evaluation on the sa
 `outputs/errors_to_review.csv` with an error type.
 
 **It was run** in a Colab notebook on a free T4 GPU, on the settings the brief asks
-for rather than the larger ones this repository originally planned:
+for rather than the larger ones this repository originally planned: a subset of
+2,000 training examples and 2 epochs.
 
 | Setting | Value |
 | --- | --- |
-| Training examples | 2,000 of the 2,520 training rows, fixed seeded subset |
+| Subset size (training examples) | 2,000 of the 2,520 training rows, fixed seeded subset |
 | Epochs | 2 |
 | Batch size | 16 |
 | Max sequence length | 64 |

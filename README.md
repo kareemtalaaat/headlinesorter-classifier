@@ -3,11 +3,20 @@
 A five-class headline topic classifier with a TF-IDF baseline and a DistilBERT
 fine-tune, built to the course's guided project brief.
 
-**Headline result.** The TF-IDF plus logistic regression baseline reaches **macro
-F1 0.9136** and **accuracy 0.9167** on 540 held-out test headlines. The DistilBERT
-fine-tune is fully scripted but **was not trained**, because this machine has one
-CPU core and 1 GB of RAM; section 6 gives the arithmetic and the command to run
-it elsewhere. No numbers are reported for a run that did not happen.
+**Headline result.** Two models were trained and scored once each on the same 540
+held-out test headlines.
+
+| Model | Test macro F1 | Test accuracy |
+| --- | --- | --- |
+| TF-IDF + logistic regression (baseline) | **0.9136** | **0.9167** |
+| `distilbert-base-uncased`, fine-tuned | 0.9097 | 0.9111 |
+
+**The fine-tune did not beat the baseline.** It is 0.0039 behind on macro F1 and
+0.0056 behind on accuracy. That is the honest result of this run, not a rounding
+artefact, and section 7 explains why it is the expected one: 2,000 templated
+headlines give a transformer very little to learn that a TF-IDF model has not
+already captured, and the remaining errors are mostly deliberately wrong labels and
+crossover headlines rather than anything a better model could fix.
 
 ---
 
@@ -20,6 +29,8 @@ it elsewhere. No numbers are reported for a run that did not happen.
 | `src/fine_tune.py` | the DistilBERT fine-tune with the Trainer, complete, with `--plan-only` to print the memory budget |
 | `predict.py` | loads the saved model folder and prints label scores for new headlines |
 | `outputs/baseline_metrics.json` | every number the baseline reports |
+| `outputs/metrics.json` | the Colab run: both models' test metrics, the per-epoch validation history, the confusion matrix and both classification reports |
+| `outputs/errors_to_review.csv` | the fine-tuned model's 48 test errors, tagged by error type |
 | `outputs/baseline_errors_to_review.csv` | the 45 test errors with a confidence and an error type |
 | `outputs/baseline_confusion_matrix.csv` | the confusion matrix behind the error analysis |
 | `outputs/fine_tune_plan.json` | the planned settings and the memory budget for the fine-tune |
@@ -119,60 +130,106 @@ labelled Health and predicted Sports. Neither is a model failure in any useful
 sense: the first is a crossover headline and the second is one of the deliberately
 wrong labels. That is why the error rate here is a floor, not a target.
 
+### The fine-tuned model's errors
+
+`outputs/errors_to_review.csv` holds the 48 test headlines the fine-tuned model got
+wrong, with the true label, the predicted label, the model's confidence and an error
+type. The tagging is an analysis of the text, and it was done with an AI assistant
+reading the rows, not by hand: the disclosure is at the end of this section.
+
+| Error type | Count | What it means |
+| --- | --- | --- |
+| `topic_crossover` | 27 | the headline genuinely carries two topics: a bank buying naming rights to a football stadium, a UN vaccine shipment, a share price moving on a product launch |
+| `label_noise` | 19 | the headline is plainly about the topic the model predicted; the stored label contradicts it, which the dataset card says happens on purpose for about 4% of rows |
+| `template_collision` | 2 | the generated sentence does not describe one coherent event, including one with a duplicated word: "Germany and Vietnam sign trade trade deal worth $300 million" |
+
+Of the 48, **35 are confident mistakes** (confidence 0.85 or above, mean confidence
+0.862), and only **2 are low-confidence** (below 0.60). A confident mistake on a
+crossover headline is the interesting case; a confident mistake on a plainly
+mislabelled headline is the dataset, not the model.
+
+The most frequent confusions: Sports to Business 10, Technology to Business 8,
+World to Health 6, Business to World 4. Errors by true label: World 12, Sports 11,
+Technology 10, Business 8, Health 7. Every class contributes, so no class is being
+ignored.
+
+Two examples from the file. *"Tokyo Comets sign striker from Rome Giants on
+three-year deal"* is labelled World, predicted Sports with confidence 0.95: the
+sentence is entirely a transfer story, so this is label noise. *"Altura Bank buys
+naming rights to Tokyo Comets stadium in Alexandria"* is labelled Sports, predicted
+Business with confidence 0.82: a real crossover, and the label is defensible from
+either side.
+
+**Disclosure.** The error-type column was assigned by an AI assistant working
+through the 48 rows, using the three categories above and the rule that a headline
+plainly about the predicted topic counts as label noise while one that fits both
+topics counts as crossover. The counts, the confidences and the confusion pairs are
+read directly from the file, not from the tags.
+
 ---
 
-## 6. The DistilBERT fine-tune, and why it was not run here
+## 6. The DistilBERT fine-tune, run on a Colab T4
 
-`src/fine_tune.py` is complete: `AutoTokenizer` and
-`AutoModelForSequenceClassification` for `distilbert-base-uncased`, truncation at
-64 tokens, `DataCollatorWithPadding`, `id2label`/`label2id` from the dataset's own
-labels, macro F1 and accuracy every epoch, best checkpoint by validation macro F1,
-one test evaluation on the same 540 rows, and the misclassified test headlines
-written to `outputs/errors_to_review.csv` with an error type.
+`src/fine_tune.py` uses `AutoTokenizer` and `AutoModelForSequenceClassification` for
+`distilbert-base-uncased`, truncation at 64 tokens, `DataCollatorWithPadding`,
+`id2label`/`label2id` from the dataset's own labels, macro F1 and accuracy every
+epoch, the best checkpoint by validation macro F1, one test evaluation on the same
+540 rows, and the misclassified test headlines written to
+`outputs/errors_to_review.csv` with an error type.
 
-**It has not been trained.** This machine reports one CPU core, 1 GB of RAM and no
-GPU. `python -m src.fine_tune --plan-only` prints the budget from the parameter
-count:
+**It was run** in a Colab notebook on a free T4 GPU, on the settings the brief asks
+for rather than the larger ones this repository originally planned:
 
-| Item | Size |
+| Setting | Value |
 | --- | --- |
-| fp32 weights (66M parameters) | 264 MB |
-| gradients | 264 MB |
-| Adam state (two moments) | 528 MB |
-| **minimum before activations** | **1,056 MB** |
+| Training examples | 2,000 of the 2,520 training rows, fixed seeded subset |
+| Epochs | 2 |
+| Batch size | 16 |
+| Max sequence length | 64 |
+| Learning rate | 2e-5 |
+| Seed | 42 |
 
-That is already more than the whole machine, before the tokenised batches and
-activations. Training was not attempted rather than attempted and reported with
-invented numbers.
+Per-epoch validation macro F1: **0.9258** after epoch 1, **0.9240** after epoch 2,
+so the best checkpoint is the end of epoch 1 and the second epoch does not help.
+Validation accuracy moved 0.9296 to 0.9278.
 
-**To run it**, on a machine with at least 4 GB of RAM (a GPU makes it minutes, a
-CPU makes it tens of minutes for this subset):
+One test evaluation on the 540 rows both models share:
 
-```bash
-pip install -r requirements.txt
-python -m src.fine_tune
-python predict.py "Central bank holds rates" "Lima United win again"
-```
+| Model | Test macro F1 | Test accuracy |
+| --- | --- | --- |
+| TF-IDF + logistic regression | **0.9136** | **0.9167** |
+| distilbert-base-uncased, fine-tuned | 0.9097 | 0.9111 |
 
-The run writes `outputs/distilbert_metrics.json`, `outputs/distilbert_confusion_matrix.csv`
-and `outputs/errors_to_review.csv`, and the results table in this README should
-then gain its second row. Until then the table has one honest row.
+The fine-tune lost by 0.0039 macro F1. On 2,000 templated headlines that is the
+expected outcome rather than a failure of the run: the vocabulary is narrow and the
+sentence shapes repeat, so there is little context for a transformer to exploit that
+a bag of 1-2 grams does not already capture, and the remaining errors are label
+noise and crossover headlines.
+
+**To reproduce it**, run `python -m src.fine_tune` on a machine with a GPU and at
+least 4 GB of RAM. The fp32 weights
+are 264 MB, gradients another 264 MB and the Adam state 528 MB, which is 1,056 MB
+before a single activation, so the 1 GB CPU machine this repository was assembled on
+could not hold it.
 
 ---
 
 ## 7. Which model to choose
 
 **Use the TF-IDF baseline for this project.** It scores macro F1 0.9136 on the test
-rows, trains in about a second on one CPU core, needs no GPU and no model weights
-in the repository, and its errors are explainable by looking at the words that
-drove them. On 2,520 training headlines drawn from templates, a transformer has
+rows against 0.9097 for the fine-tune, trains in about a second on one CPU core,
+needs no GPU and no model weights in the repository, and its errors are explainable
+by looking at the words that drove them. On 2,520 training headlines drawn from templates, a transformer has
 very little extra signal to find: the vocabulary is narrow, the sentence shapes
 repeat, and the remaining errors are mostly the deliberate label noise and the
 crossover headlines rather than anything a better model could learn. The
 fine-tune is worth running when the data becomes real editorial text, where
 context and word order start to matter, and when there is a machine that can hold
-the model. Anyone choosing DistilBERT here should expect to justify it with a
-number, and that number does not exist yet.
+the model, and it should be measured on a larger training subset than 2,000 rows.
+
+Anyone choosing DistilBERT here should expect to justify it with a number, and the
+number from this run points the other way: 0.9097 against 0.9136 for the baseline,
+on the same 540 test headlines.
 
 ---
 

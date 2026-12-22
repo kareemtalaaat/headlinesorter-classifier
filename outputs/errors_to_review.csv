@@ -1,0 +1,49 @@
+text,true_label,predicted_label,confidence,error_type
+Tokyo Comets sign striker from Rome Giants on three-year deal,World,Sports,0.9522,label_noise
+Altura Bank buys naming rights to Tokyo Comets stadium in Alexandria,Sports,Business,0.8174,topic_crossover
+Seoul Tigers sign record sponsorship deal with Altura Bank,Business,Sports,0.8816,topic_crossover
+UN sends diabetes vaccines to Japan as cases rise,World,Health,0.8594,topic_crossover
+Zephyr Motors shares rise after voice assistant launch,Technology,Business,0.9036,topic_crossover
+Pyramid Retail buys naming rights to Seoul Tigers stadium in Berlin,Sports,Business,0.8681,topic_crossover
+Quanta Systems invests $1.2 billion in fraud detector research in Dubai,Technology,Business,0.8319,topic_crossover
+Orbis Labs shares rise after language model launch,Technology,Business,0.925,topic_crossover
+Quanta Systems app uses translation tool to spot diabetes early,Health,Technology,0.8885,topic_crossover
+Jordan and Spain sign energy trade deal worth $1.2 billion,World,Business,0.4817,topic_crossover
+Marathon in Sydney sees record entries as four thousand runners start,Health,Sports,0.949,label_noise
+diabetes outbreak in Germany prompts ten new clinics,Technology,Health,0.8741,label_noise
+Harbor Airlines reports 4% rise in quarterly profit,World,Business,0.9409,label_noise
+Delta Pharma invests $300 million in image generator research in Madrid,Technology,Business,0.9102,topic_crossover
+Germany and Vietnam sign trade trade deal worth $300 million,Business,World,0.7885,template_collision
+Nilecom buys naming rights to Berlin Bears stadium in Cairo,Sports,Business,0.6903,topic_crossover
+UN sends heart disease vaccines to Canada as cases rise,World,Health,0.856,topic_crossover
+Retail sales in Alexandria jump 9% in October,Sports,Business,0.9437,label_noise
+UN sends asthma vaccines to Canada as cases rise,World,Health,0.8646,topic_crossover
+a young midfielder scores late winner as Lima United beat Dallas Wolves,World,Sports,0.9529,label_noise
+Lagos Lions reach tournament semi-final after penalty shoot-out,Technology,Sports,0.9538,label_noise
+UN sends flu vaccines to Kenya as cases rise,World,Health,0.8425,topic_crossover
+Accra Eagles appoint new coach ahead of October season,World,Sports,0.9503,label_noise
+Brightwave buys naming rights to Lima United stadium in Seoul,Sports,Business,0.686,topic_crossover
+Canada and Chile sign trade trade deal worth $1.2 billion,Business,World,0.5643,template_collision
+Quanta Systems invests $15 million in language model research in Lagos,Technology,Business,0.824,topic_crossover
+Kestrel Group shares rise after translation tool launch,Technology,Business,0.9305,topic_crossover
+Zephyr Motors app uses fraud detector to spot asthma early,Health,Technology,0.8896,topic_crossover
+Solara Energy invests $1.2 billion in language model research in Oslo,Technology,Business,0.8709,topic_crossover
+Delta Pharma opens new factory in Madrid,Sports,Business,0.9327,label_noise
+Brightwave opens new factory in Cairo,Sports,Business,0.9316,label_noise
+Engineers in Oslo build a home robot that runs on wind power,Health,Technology,0.8981,label_noise
+Zephyr Motors buys naming rights to Madrid Rovers stadium in Lima,Sports,Business,0.6568,topic_crossover
+UN sends flu vaccines to Peru as cases rise,World,Health,0.8533,topic_crossover
+Shares of Kestrel Group fall 4% after weak sales,World,Business,0.9389,label_noise
+Retail sales in Sydney jump 1.5% in February,Health,Business,0.9444,label_noise
+Sydney Sharks sign record sponsorship deal with Orbis Labs,Business,Sports,0.8529,topic_crossover
+Zephyr Motors to cut four hundred jobs in Alexandria,Sports,Business,0.9372,label_noise
+New translation tool from Brightwave understands Spanish,Business,Technology,0.8992,label_noise
+Pyramid Retail buys naming rights to Sydney Sharks stadium in Seoul,Sports,Business,0.8745,topic_crossover
+Thousands march in Lima over housing policy,Health,World,0.9107,label_noise
+The president of Madrid meets leaders to discuss climate talks,Sports,World,0.9205,label_noise
+Jordan and Poland sign housing trade deal worth $2 million,Business,World,0.7282,topic_crossover
+Egypt and Chile sign border trade deal worth $1.2 billion,Business,World,0.7944,topic_crossover
+Lagos Lions beat Perth Bulls in the league final,Health,Sports,0.9532,label_noise
+a veteran striker out for three weeks with knee injury at Sydney Sharks,Business,Sports,0.9518,label_noise
+UN sends malaria vaccines to Germany as cases rise,World,Health,0.8251,topic_crossover
+Delta Pharma invests $1.2 billion in voice assistant research in Sydney,Technology,Business,0.8761,topic_crossover

@@ -1,4 +1,4 @@
-"""Fine-tune distilbert-base-uncased on the headlines with the Hugging Face Trainer. This script is complete and is the one the brief asks for: AutoTokenizer for the same checkpoint, truncation, dynamic padding with DataCollatorWithPadding, id2label and label2id built from the dataset's own label names, macro F1 and accuracy evaluated at the end of every epoch, the best checkpoint by validation macro F1 kept, one final test evaluation on the same rows the baseline used, and the misclassified test headlines written to outputs/errors_to_review.csv. python -m src.fine_tune # needs torch + transformers + ~4 GB RAM python -m src.fine_tune --plan-only # prints the plan and the memory budget, no training It has NOT been run in the environment where this repository was assembled: that machine has one CPU core, 1 GB of RAM and no GPU. See README.md section 6 for the arithmetic and for the exact command to run it on a machine that can."""
+"""Fine-tune distilbert-base-uncased on the headlines with the Hugging Face Trainer. This script is complete and is the one the brief asks for: AutoTokenizer for the same checkpoint, truncation, dynamic padding with DataCollatorWithPadding, id2label and label2id built from the dataset's own label names, macro F1 and accuracy evaluated at the end of every epoch, the best checkpoint by validation macro F1 kept, one final test evaluation on the same rows the baseline used, and the misclassified test headlines written to errors_to_review.csv at the repository root. python -m src.fine_tune # needs torch + transformers + ~4 GB RAM python -m src.fine_tune --plan-only # prints the plan and the memory budget, no training It was run in a Colab notebook on a free T4 GPU, 2,000 training rows and 2 epochs; see README.md section 6 for the settings and the results."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import pandas as pd
 
 from src import data
 from src.config import (BATCH_SIZE, EPOCHS, LEARNING_RATE, MAX_LENGTH, MODEL_NAME,
-                        MODELS, OUT, SEED, TRAIN_SUBSET)
+                        MODELS, OUT, ROOT, SEED, TRAIN_SUBSET)
 from src.data import LABEL, TEXT
 
 PARAMS_MILLIONS = 66.0                           
@@ -151,7 +151,7 @@ def main() -> None:
         lambda r: {r["true_label"], r["predicted_label"]} <= overlapping, axis=1)
     errors.loc[both_overlap, "error_type"] = "overlapping_topics"
     errors.sort_values("confidence", ascending=False).to_csv(
-        OUT / "errors_to_review.csv", index=False, encoding="utf-8")
+        ROOT / "errors_to_review.csv", index=False, encoding="utf-8")
 
     metrics = {
         "model": MODEL_NAME,

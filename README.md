@@ -30,7 +30,7 @@ crossover headlines rather than anything a better model could fix.
 | `predict.py` | loads the saved model folder and prints label scores for new headlines |
 | `outputs/baseline_metrics.json` | every number the baseline reports |
 | `outputs/metrics.json` | the Colab run: both models' test metrics, the per-epoch validation history, the confusion matrix and both classification reports |
-| `outputs/errors_to_review.csv` | the fine-tuned model's 48 test errors, tagged by error type |
+| `errors_to_review.csv` | the fine-tuned model's 48 test errors, tagged by error type, at the repository root as the brief names it |
 | `outputs/baseline_errors_to_review.csv` | the 45 test errors with a confidence and an error type |
 | `outputs/baseline_confusion_matrix.csv` | the confusion matrix behind the error analysis |
 | `outputs/fine_tune_plan.json` | the planned settings and the memory budget for the fine-tune |
@@ -132,7 +132,7 @@ wrong labels. That is why the error rate here is a floor, not a target.
 
 ### The fine-tuned model's errors
 
-`outputs/errors_to_review.csv` holds the 48 test headlines the fine-tuned model got
+`errors_to_review.csv` at the repository root holds the 48 test headlines the fine-tuned model got
 wrong, with the true label, the predicted label, the model's confidence and an error
 type. The tagging is an analysis of the text, and it was done with an AI assistant
 reading the rows, not by hand: the disclosure is at the end of this section.
@@ -160,11 +160,17 @@ naming rights to Tokyo Comets stadium in Alexandria"* is labelled Sports, predic
 Business with confidence 0.82: a real crossover, and the label is defensible from
 either side.
 
-**Disclosure.** The error-type column was assigned by an AI assistant working
-through the 48 rows, using the three categories above and the rule that a headline
-plainly about the predicted topic counts as label noise while one that fits both
-topics counts as crossover. The counts, the confidences and the confusion pairs are
-read directly from the file, not from the tags.
+**Disclosure.** The error-type column in the committed file was assigned by an AI
+assistant working through the 48 rows, using the three categories above and the rule
+that a headline plainly about the predicted topic counts as label noise while one
+that fits both topics counts as crossover. The counts, the confidences and the
+confusion pairs are read directly from the file, not from the tags.
+
+Running `python -m src.fine_tune` again regenerates `errors_to_review.csv` with a
+mechanical first pass instead: `confident_mistake`, `low_confidence` or
+`overlapping_topics`, decided from the confidence and the label pair. That is a
+starting point for review, not the same analysis; the committed file is the reviewed
+version.
 
 ---
 
@@ -175,7 +181,7 @@ read directly from the file, not from the tags.
 `id2label`/`label2id` from the dataset's own labels, macro F1 and accuracy every
 epoch, the best checkpoint by validation macro F1, one test evaluation on the same
 540 rows, and the misclassified test headlines written to
-`outputs/errors_to_review.csv` with an error type.
+`errors_to_review.csv` at the repository root with an error type.
 
 **It was run** in a Colab notebook on a free T4 GPU, on the settings the brief asks
 for rather than the larger ones this repository originally planned: a subset of

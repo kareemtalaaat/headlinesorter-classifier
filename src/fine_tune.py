@@ -1,19 +1,4 @@
-"""Fine-tune distilbert-base-uncased on the headlines with the Hugging Face Trainer.
-
-This script is complete and is the one the brief asks for: AutoTokenizer for the
-same checkpoint, truncation, dynamic padding with DataCollatorWithPadding,
-id2label and label2id built from the dataset's own label names, macro F1 and
-accuracy evaluated at the end of every epoch, the best checkpoint by validation
-macro F1 kept, one final test evaluation on the same rows the baseline used, and
-the misclassified test headlines written to outputs/errors_to_review.csv.
-
-    python -m src.fine_tune                 # needs torch + transformers + ~4 GB RAM
-    python -m src.fine_tune --plan-only     # prints the plan and the memory budget, no training
-
-It has NOT been run in the environment where this repository was assembled: that
-machine has one CPU core, 1 GB of RAM and no GPU. See README.md section 6 for the
-arithmetic and for the exact command to run it on a machine that can.
-"""
+"""Fine-tune distilbert-base-uncased on the headlines with the Hugging Face Trainer. This script is complete and is the one the brief asks for: AutoTokenizer for the same checkpoint, truncation, dynamic padding with DataCollatorWithPadding, id2label and label2id built from the dataset's own label names, macro F1 and accuracy evaluated at the end of every epoch, the best checkpoint by validation macro F1 kept, one final test evaluation on the same rows the baseline used, and the misclassified test headlines written to outputs/errors_to_review.csv. python -m src.fine_tune # needs torch + transformers + ~4 GB RAM python -m src.fine_tune --plan-only # prints the plan and the memory budget, no training It has NOT been run in the environment where this repository was assembled: that machine has one CPU core, 1 GB of RAM and no GPU. See README.md section 6 for the arithmetic and for the exact command to run it on a machine that can."""
 
 from __future__ import annotations
 
@@ -28,13 +13,13 @@ from src.config import (BATCH_SIZE, EPOCHS, LEARNING_RATE, MAX_LENGTH, MODEL_NAM
                         MODELS, OUT, SEED, TRAIN_SUBSET)
 from src.data import LABEL, TEXT
 
-PARAMS_MILLIONS = 66.0  # distilbert-base-uncased
+PARAMS_MILLIONS = 66.0                           
 
 
 def plan() -> dict:
     """What the run would cost, in the numbers that decide whether it can run."""
-    weights_mb = PARAMS_MILLIONS * 1e6 * 4 / 1e6          # fp32 weights
-    adam_mb = 2 * weights_mb                               # two moments
+    weights_mb = PARAMS_MILLIONS * 1e6 * 4 / 1e6                        
+    adam_mb = 2 * weights_mb                                            
     grads_mb = weights_mb
     return {
         "model": MODEL_NAME,
@@ -78,7 +63,7 @@ def main() -> None:
     label2id = {label: i for i, label in enumerate(labels)}
     id2label = {i: label for label, i in label2id.items()}
 
-    # a fixed subset of the training split, so the run is reproducible and short
+                                                                                
     train = train.sample(n=min(TRAIN_SUBSET, len(train)), random_state=SEED).reset_index(drop=True)
 
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
@@ -132,7 +117,7 @@ def main() -> None:
     trainer.save_model(str(MODELS / "distilbert"))
     tokenizer.save_pretrained(str(MODELS / "distilbert"))
 
-    # the test set, once
+                        
     predictions = trainer.predict(test_ds)
     logits = predictions.predictions
     probs = torch.softmax(torch.tensor(logits), dim=-1).numpy()
@@ -156,8 +141,8 @@ def main() -> None:
         "error_type": "",
     })
     errors = errors[errors["true_label"] != errors["predicted_label"]].copy()
-    # error types: a confident wrong answer, a low-confidence answer, or a
-    # confusion between two topics that share vocabulary (Business/Technology)
+                                                                          
+                                                                              
     overlapping = {"Business", "Technology"}
     errors["error_type"] = np.where(
         errors["confidence"] >= 0.5, "confident_mistake", "low_confidence"

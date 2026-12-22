@@ -1,10 +1,4 @@
-"""TF-IDF plus logistic regression baseline.
-
-Fitted on the training split only, scored on validation, then scored once on the
-test rows that the fine-tuned model also uses.
-
-    python -m src.baseline
-"""
+"""TF-IDF plus logistic regression baseline. Fitted on the training split only, scored on validation, then scored once on the test rows that the fine-tuned model also uses. python -m src.baseline"""
 
 from __future__ import annotations
 

@@ -1,11 +1,4 @@
-"""Predict the topic of new headlines with the fine-tuned model.
-
-    python predict.py "Central bank holds rates" "Lima United win again"
-
-Requires the saved model folder produced by `python -m src.fine_tune`, which is
-`models/distilbert` by default. If that folder does not exist, the script says so
-and exits with a clear message instead of pretending to predict.
-"""
+"""Predict the topic of new headlines with the fine-tuned model. python predict.py "Central bank holds rates" "Lima United win again" Requires the saved model folder produced by `python -m src.fine_tune`, which is `models/distilbert` by default. If that folder does not exist, the script says so and exits with a clear message instead of pretending to predict."""
 
 from __future__ import annotations
 

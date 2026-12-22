@@ -14,9 +14,9 @@ TEST_SIZE = 0.15
 VAL_SIZE = 0.15
 MODEL_NAME = "distilbert-base-uncased"
 
-# the fine-tune settings, chosen to fit a small GPU or a patient CPU
+                                                                    
 MAX_LENGTH = 64
-TRAIN_SUBSET = 2400      # rows of the training split used for the fine-tune
+TRAIN_SUBSET = 2400                                                         
 EPOCHS = 3
 BATCH_SIZE = 16
 LEARNING_RATE = 2e-5

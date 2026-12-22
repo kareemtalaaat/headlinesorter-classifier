@@ -1,8 +1,4 @@
-"""Load the headline file, audit it, and make the three stratified splits.
-
-Seed 42 everywhere, so every student of this project gets the same rows in the
-same splits.
-"""
+"""Load the headline file, audit it, and make the three stratified splits. Seed 42 everywhere, so every student of this project gets the same rows in the same splits."""
 
 from __future__ import annotations
 

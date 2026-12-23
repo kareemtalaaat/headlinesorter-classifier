@@ -48,7 +48,7 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install scikit-learn pandas numpy
 python -m src.baseline             # about 1 second, writes outputs/baseline_metrics.json
-python predict.py                  # prints a clear message until the fine-tune has been run
+python predict.py                  # scores five new headlines with whichever model is present
 ```
 
 The fine-tune needs torch and transformers:
@@ -60,9 +60,38 @@ python -m src.fine_tune                # trains, evaluates once, writes errors_t
 python predict.py "Central bank holds rates" "Lima United win again"
 ```
 
+## 3. An example run, as it prints
+
+`python predict.py` with no arguments scores five headlines that are **not in the training data**,
+one clear example per topic. The script checks that at start-up: it reads `data/headlines.csv` and
+refuses to score a default that appears there, so a default can never be a training row. The model
+it uses is the fine-tuned one in `models/distilbert` when that folder exists, and the TF-IDF
+baseline otherwise, so the command always answers.
+
+Output on a machine with the baseline only:
+
+```
+no fine-tuned model in models/distilbert, so these are TF-IDF baseline scores
+'Central bank raises interest rates for the third time this year' -> Business (0.751) [tf-idf baseline]
+   Business: 0.751, Sports: 0.141, World: 0.044, Technology: 0.037, Health: 0.027
+'Striker scores twice as United win the cup final' -> Sports (0.960) [tf-idf baseline]
+   Sports: 0.960, World: 0.013, Business: 0.009, Health: 0.009, Technology: 0.008
+'New chip promises faster AI training at a lower cost' -> Technology (0.563) [tf-idf baseline]
+   Technology: 0.563, Sports: 0.140, Health: 0.122, Business: 0.098, World: 0.078
+'Measles cases double in the north, health officials say' -> Health (0.734) [tf-idf baseline]
+   Health: 0.734, Sports: 0.121, World: 0.081, Business: 0.035, Technology: 0.028
+'Ceasefire talks resume after a week of border clashes' -> World (0.991) [tf-idf baseline]
+   World: 0.991, Sports: 0.003, Technology: 0.003, Health: 0.002, Business: 0.001
+```
+
+These five are deliberately easy and each belongs to one topic, so they show the interface working
+rather than the model's accuracy. The measured accuracy is in `outputs/metrics.json`: the baseline
+reaches **0.9136 test macro F1** and the fine-tune **0.9097**, on 540 held-out headlines. The
+fine-tune does not beat the baseline, and the README says so where the comparison is discussed.
+
 ---
 
-## 3. Data
+## 4. Data
 
 3,640 rows, two columns (`Headline`, `Topic`), five labels, 40 exact duplicate
 headlines. The duplicates are dropped before splitting, leaving 3,600 unique
@@ -77,7 +106,7 @@ repeated in `model_card.md`.
 
 ---
 
-## 4. The baseline
+## 5. The baseline
 
 TF-IDF (1-2 grams, `min_df=2`, sublinear term frequency) into logistic regression
 (C = 5.0), fitted on the training split only.
@@ -102,7 +131,7 @@ the first thing to fix with more data.
 
 ---
 
-## 5. Error analysis
+## 6. Error analysis
 
 45 of the 540 test headlines were misclassified. `outputs/baseline_errors_to_review.csv`
 lists them with the true label, the predicted label, the model's confidence and an
@@ -174,7 +203,7 @@ version.
 
 ---
 
-## 6. The DistilBERT fine-tune, run on a Colab T4
+## 7. The DistilBERT fine-tune, run on a Colab T4
 
 `src/fine_tune.py` uses `AutoTokenizer` and `AutoModelForSequenceClassification` for
 `distilbert-base-uncased`, truncation at 64 tokens, `DataCollatorWithPadding`,
@@ -221,7 +250,7 @@ could not hold it.
 
 ---
 
-## 7. Which model to choose
+## 8. Which model to choose
 
 **Use the TF-IDF baseline for this project.** It scores macro F1 0.9136 on the test
 rows against 0.9097 for the fine-tune, trains in about a second on one CPU core,
@@ -240,7 +269,7 @@ on the same 540 test headlines.
 
 ---
 
-## 8. Limitations
+## 9. Limitations
 
 1. **The fine-tune was not run**, so there is no DistilBERT number in this repository. The script is ready and the command is in section 6.
 2. **The data is synthetic and templated.** Scores here do not predict performance on real news, and the dataset card says so too.
